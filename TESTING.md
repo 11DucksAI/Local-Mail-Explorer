@@ -1,4 +1,4 @@
-# Test coverage · 0.4.0
+# Test coverage · 0.4.1
 
 Tested under Linux in headless Chromium 158.0.8127.0 with an offline file URL unless stated. No private archive was accessed. Tests are bounded workflow checks, not proof of general format compatibility.
 
@@ -110,3 +110,7 @@ Run `PST_CONTACTS=/path/to/samples node tests/pst-contacts.mjs`. The optional sa
 ## RC18 optional contact photos
 
 Run `node tests/linked-photos.mjs`. Intercepted HTTPS responses simulate an allowed image and a cross-origin refusal (expected CORS error for the blocked fixture). Checks include no requests before consent or after dismissal, skipping unchecked and already pictured contacts, the outcome count, and decoding the downloaded picture from the VCF after going offline. No real photo hosts or personal files are involved.
+
+## Privacy shortcut and network checks
+
+Run `node tests/privacy.mjs` with the built HTML and fictional Weekend mailbox. Both file and simulated web page runs cover the shield, keyboard focus return, English and Spanish, links, message preview, search and MBOX export. Intercept HTTP requests and require none for the local file and only the initial document for the web page. This tests application requests in Chromium, not browser extensions or an external host. The separate remote image and contact tests use mock image servers to check consent.

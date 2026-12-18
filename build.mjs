@@ -114,3 +114,7 @@ fs.writeFileSync(
     .replace("@ICON@", fs.readFileSync("assets/icon.png").toString("base64"))
     .replace("@CODE@", () => code.replace(/<\/script/gi, "<\\/script")),
 );
+
+// GitHub Pages publishes only the tested standalone file from /docs.
+fs.mkdirSync("docs", { recursive: true });
+fs.copyFileSync("Local-Mail-Explorer.html", "docs/index.html");

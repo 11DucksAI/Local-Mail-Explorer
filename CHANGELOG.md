@@ -1,8 +1,13 @@
 # Local Mail Explorer release history
 
-## First public release
+## Release history
 
-0.4.0 is the first public version. Earlier entries document private test builds.
+The first public release was 0.4.0. Earlier entries document private test builds.
+
+### 0.4.1 · Privacy at a glance
+
+- Select the shield to see how files are processed, when the browser contacts other sites and what a saved index contains.
+- Use separate links to download the app, inspect the code or download the full repository snapshot.
 
 ### 0.4.0 · Your archives, on your computer
 

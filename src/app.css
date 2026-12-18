@@ -2418,3 +2418,55 @@ button:has(> .fileIcon),
     overflow: auto;
   }
 }
+
+#privacyInfo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  margin-left: auto;
+  background: transparent;
+  color: #07675f;
+  font-weight: 600;
+  border: 1px solid transparent;
+  padding: 8px;
+  font-size: 13px;
+  white-space: normal;
+}
+[data-theme="dark"] #privacyInfo {
+  color: #80e5d2;
+}
+#privacyInfo:hover,
+#privacyInfo:focus-visible {
+  background: #19a99419;
+}
+#privacyInfo svg {
+  flex: none;
+}
+.downloadLinks {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 20px;
+  border-top: 1px solid #718f9f55;
+  margin-top: 18px;
+  padding-top: 12px;
+  font-size: 13px;
+}
+.downloadLinks a {
+  display: inline-block;
+  font-weight: 600;
+  text-underline-offset: 3px;
+  padding: 4px 0;
+}
+@media (max-width: 1040px) {
+  #privacyInfo {
+    order: 1;
+    flex: 1 0 100%;
+    margin: 0;
+    padding: 5px;
+  }
+  header b {
+    margin-right: auto;
+  }
+}

@@ -1,10 +1,10 @@
 {
   "name": "local-mail-explorer",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Local Mail Explorer offline mail and contacts reader",
   "scripts": {
     "build": "node build.mjs",
-    "test": "node tests/check.mjs && node tests/interactions.mjs && node tests/stream.mjs && node tests/layout.mjs && node tests/credits.mjs && node tests/images.mjs && node tests/help.mjs && node tests/pdf.mjs && node tests/footer.mjs && node tests/history.mjs && node tests/folders.mjs && node tests/loading.mjs && node tests/naming.mjs && node tests/newsletters.mjs && node tests/space.mjs && node tests/inline.mjs && node tests/pictures.mjs && node tests/switch-images.mjs && node tests/labels.mjs && node tests/remote.mjs && node tests/contacts.mjs && node tests/pst-contacts.mjs && node tests/photo-cancel.mjs && node tests/linked-photos.mjs && node tests/contact-files.mjs && node tests/contact-fallback.mjs && node tests/access.mjs",
+    "test": "node tests/check.mjs && node tests/interactions.mjs && node tests/stream.mjs && node tests/layout.mjs && node tests/credits.mjs && node tests/images.mjs && node tests/help.mjs && node tests/privacy.mjs && node tests/pdf.mjs && node tests/footer.mjs && node tests/history.mjs && node tests/folders.mjs && node tests/loading.mjs && node tests/naming.mjs && node tests/newsletters.mjs && node tests/space.mjs && node tests/inline.mjs && node tests/pictures.mjs && node tests/switch-images.mjs && node tests/labels.mjs && node tests/remote.mjs && node tests/contacts.mjs && node tests/pst-contacts.mjs && node tests/photo-cancel.mjs && node tests/linked-photos.mjs && node tests/contact-files.mjs && node tests/contact-fallback.mjs && node tests/access.mjs",
     "stress": "node tests/scale.mjs",
     "outlook": "node tests/outlook.mjs"
   },

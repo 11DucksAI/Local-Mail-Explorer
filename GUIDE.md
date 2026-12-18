@@ -124,3 +124,7 @@ The reader displays local pictures automatically. No preliminary scan is require
 ### Switching files
 
 After confirmation, the previous mailbox is hidden while the new file opens. Canceling the load or opening an unsupported file brings back the previous mailbox and marks. A successful switch discards temporary marks and opens a fresh view.
+
+## Publishing the browser version
+
+GitHub Pages uses the `/docs` folder on `main`. The build copies the same standalone HTML to `docs/index.html`. Verify both files match and run the tests before publishing. Keep `docs/.nojekyll` and any configured custom domain file. Update the app ZIP link, README and checksums when releasing a new version.

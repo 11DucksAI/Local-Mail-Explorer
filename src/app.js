@@ -72,8 +72,6 @@ const norm = (s) =>
 let english = false;
 
 const translations = {
-  "Archivos locales · Imágenes externas opcionales":
-    "Local files · External images optional",
   "Cambiar archivo": "Switch file",
   "Solo lectura de MBOX. Para guardar una copia limpia, abrí este archivo en Chrome o Edge de escritorio.":
     "MBOX viewing only. To save a clean copy, open this file in desktop Chrome or Edge.",
@@ -202,7 +200,36 @@ try {
     initialTheme = "dark";
 } catch {}
 setTheme(initialTheme, false);
+function downloadLinks(container) {
+  container.replaceChildren();
+  const project = $("githubStar").href;
+  for (const [title, path] of [
+    [
+      T("Descargar la app (ZIP)", "Download app (ZIP)"),
+      "/raw/refs/heads/main/downloads/Local-Mail-Explorer-0.4.1.zip",
+    ],
+    [T("Ver código fuente", "View source"), ""],
+    [
+      T("Descargar código (ZIP)", "Download source (ZIP)"),
+      "/archive/refs/heads/main.zip",
+    ],
+  ]) {
+    const link = node(container, "a", title);
+    link.href = project + path;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+  }
+}
 function help() {
+  $("privacyLabel").textContent = T(
+    "Procesado localmente en tu navegador",
+    "Processed locally in your browser",
+  );
+  $("privacyInfo").title = T(
+    "Cómo protegemos tus datos",
+    "How your data stays private",
+  );
+  downloadLinks($("downloadLinks"));
   labelsUI();
 
   for (const [id, label] of [
@@ -294,8 +321,8 @@ function help() {
   q(
     "¿Cómo empiezo?",
     "How do I get started?",
-    "Abrí el HTML en tu navegador. Elegí Abrir archivos o arrastrá tu copia a la ventana. Esperá a que se complete el análisis, elegí una carpeta y hacé clic en un mensaje para leerlo.",
-    "Open this HTML file in your browser. Choose Open files or drag your archive into the window. Once scanning finishes, pick a folder and click a message to read it.",
+    "Abrí el HTML en tu navegador. Elegí Abrir correo o arrastrá tu copia a la ventana. Esperá a que se complete el análisis, elegí una carpeta y hacé clic en un mensaje para leerlo.",
+    "Open this HTML file in your browser. Choose Open mail or drag your archive into the window. Once scanning finishes, pick a folder and click a message to read it.",
   );
   q(
     "¿Qué puedo hacer con mis mensajes?",
@@ -309,12 +336,35 @@ function help() {
     "Solo necesitás un navegador moderno. Para exportaciones grandes recomendamos Chrome o Edge de escritorio. Si el navegador no permite escribir directamente en disco, las descargas por lotes se limitan a 256 MiB.",
     "All you need is a modern browser. Use desktop Chrome or Edge for large exports. When direct disk writing is unavailable, batch downloads are limited to 256 MiB.",
   );
-  q(
-    "¿Se suben mis correos?",
-    "Is my mail uploaded?",
-    "No. El análisis es local. Si elegís cargar imágenes externas, el navegador solicita esas URL a terceros. Los enlaces externos se abren en otra pestaña. Guardá tus copias en un lugar privado.",
-    "No. Analysis runs locally. If you choose to load external images, your browser requests those URLs from third parties. External links open in a new tab. Keep your copies private.",
+  const privacyFAQ = q(
+    "¿Qué pasa con mis datos?",
+    "What happens to my data?",
+    "Tu navegador procesa los correos, adjuntos y contactos en tu computadora. La app no sube tus archivos a ningún servidor. No requiere cuenta ni instalación y no recopila estadísticas de uso.",
+    "Your browser processes mail, attachments and contacts on your computer. The app never uploads your files. No account, installation or analytics.",
   );
+  privacyFAQ.id = "privacyFAQ";
+  for (const [es, en] of [
+    [
+      "Si abrís la app en la web, el servidor entrega la página y puede registrar tu dirección IP. Los enlaces externos, como los de GitHub, abren otros sitios.",
+      "If you open the app on the web, the server delivers the page and may log your IP address. External links such as GitHub open other sites.",
+    ],
+    [
+      "Las imágenes externas están bloqueadas hasta que decidas cargarlas. Al pedir imágenes de un correo o fotos de contactos desde enlaces, esos sitios reciben la solicitud y pueden registrar tu dirección IP.",
+      "External images stay blocked until you request them. Loading email images or fetching linked contact photos sends requests to those sites, which may log your IP address.",
+    ],
+    [
+      "El índice de búsqueda opcional guarda texto sin cifrar en el navegador. Podés borrarlo desde Herramientas. Al exportar, elegí un nombre nuevo para conservar tus originales.",
+      "The optional saved search index stores unencrypted text in this browser. Remove it in Tools. Choose a new filename when exporting to preserve your originals.",
+    ],
+    [
+      "Para usar la app sin conexión, descargá el ZIP de la app, descomprimilo y abrí Local-Mail-Explorer.html. También podés revisar o descargar el código completo en GitHub.",
+      "To use the app without an internet connection, download the app ZIP, unzip it and open Local-Mail-Explorer.html. You can also inspect or download the complete source on GitHub.",
+    ],
+  ])
+    node(privacyFAQ, "p", T(es, en));
+  const links = node(privacyFAQ, "div", "");
+  links.className = "downloadLinks";
+  downloadLinks(links);
 
   let d = q(
     "¿Cómo descargo mis correos de Gmail?",
@@ -541,18 +591,23 @@ $("buildVersion").onclick = () => {
   $("releases").showModal();
   body.scrollTop = 0;
 };
-$("faq").onclick = $("guide").onclick = (event) => {
-  for (const item of helpDialog.querySelectorAll("details[open]"))
-    item.open = false;
-  const guide = event.currentTarget === $("guide");
-  const target = guide
-    ? $("takeoutGuide")
-    : $("helpBody").querySelector("details");
-  target.open = true;
-  helpDialog.showModal();
-  $("helpBody").scrollTop = guide ? target.offsetTop : 0;
-  if (guide) target.querySelector("summary").focus({ preventScroll: true });
-};
+$("privacyInfo").onclick =
+  $("faq").onclick =
+  $("guide").onclick =
+    (event) => {
+      for (const item of helpDialog.querySelectorAll("details[open]"))
+        item.open = false;
+      const guide = event.currentTarget !== $("faq");
+      const target = guide
+        ? event.currentTarget === $("privacyInfo")
+          ? $("privacyFAQ")
+          : $("takeoutGuide")
+        : $("helpBody").querySelector("details");
+      target.open = true;
+      helpDialog.showModal();
+      $("helpBody").scrollTop = guide ? target.offsetTop : 0;
+      if (guide) target.querySelector("summary").focus({ preventScroll: true });
+    };
 function indexMail() {
   folders = new Map();
   people = [new Map(), new Map()];
@@ -1298,15 +1353,15 @@ function labelsUI() {
     T("Vista del mensaje", "Message preview"),
   );
   $("quick").textContent = T(
-    "Abrí un MBOX, PST u OST, o varios EML o MSG del mismo tipo. Descomprimí los ZIP primero.",
-    "Choose one MBOX, PST or OST, or multiple EML or MSG files of the same type. Unzip Google Takeout first.",
+    "Abrí un MBOX, PST u OST, o varios EML o MSG del mismo tipo. Descomprimí los ZIP primero. La lectura de Outlook es experimental.",
+    "Choose one MBOX, PST or OST, or multiple EML or MSG files of the same type. Unzip Google Takeout first. Outlook support is experimental.",
   );
 
   $("bulkLabel").textContent = T("Organizar resultados", "Manage results");
   $("start").textContent = T("Abrir correo", "Open mail");
   $("intro").textContent = T(
-    "Explorá tu correo, buscá adjuntos y exportá una copia sin cambiar el original. Los archivos de Outlook se leen en modo experimental.",
-    "Browse your mail, find attachments and export a copy while keeping the original intact. Outlook support is experimental.",
+    "Buscá correos y guardá copias. Tus mensajes, adjuntos y contactos se quedan en tu computadora. No subimos tus archivos ni pedimos una cuenta. No recopilamos estadísticas de uso.",
+    "Search your mail and save copies. Your emails, attachments and contacts stay on your computer. No uploads, accounts or analytics.",
   );
   $("orDrop").textContent = T(
     "o arrastrá los archivos aquí",

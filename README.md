@@ -1,17 +1,19 @@
 <p align="center"><img src="assets/icon.png" width="88" alt=""></p>
 <h1 align="center">Local Mail Explorer</h1>
 <p align="center"><strong>Your mail, on your computer.</strong><br>Open a backup, find an old message and save what matters.</p>
-<p align="center"><a href="https://github.com/11DucksAI/Local-Mail-Explorer/raw/refs/heads/main/downloads/Local-Mail-Explorer-0.4.0.zip"><strong>Download Local Mail Explorer · ZIP (1.6 MB)</strong></a> &nbsp; · &nbsp; <a href="https://github.com/11DucksAI/Local-Mail-Explorer/raw/refs/heads/main/downloads/Weekend.zip">Sample mailbox · ZIP</a> &nbsp; · &nbsp; <a href="GUIDE.md">User guide</a></p>
+<p align="center"><a href="https://11ducksai.github.io/Local-Mail-Explorer/"><strong>Open in your browser</strong></a> &nbsp; · &nbsp; <a href="https://github.com/11DucksAI/Local-Mail-Explorer/raw/refs/heads/main/downloads/Local-Mail-Explorer-0.4.1.zip"><strong>Download Local Mail Explorer · ZIP (1.6 MB)</strong></a> &nbsp; · &nbsp; <a href="https://github.com/11DucksAI/Local-Mail-Explorer/raw/refs/heads/main/downloads/Weekend.zip">Sample mailbox · ZIP</a> &nbsp; · &nbsp; <a href="GUIDE.md">User guide</a></p>
 <p align="center">One HTML file &nbsp; · &nbsp; Works offline &nbsp; · &nbsp; English and Español &nbsp; · &nbsp; MIT</p>
 
 ![Local Mail Explorer showing the fictional Weekend mailbox, nested labels, message list and a note with a downloadable route](assets/mailbox.png)
 
 ## Try it in a minute
 
-1. **[Download the app ZIP](https://github.com/11DucksAI/Local-Mail-Explorer/raw/refs/heads/main/downloads/Local-Mail-Explorer-0.4.0.zip)**. On Mac, double-click the ZIP. On Windows, right-click it and choose **Extract All**.
+[Open Local Mail Explorer](https://11ducksai.github.io/Local-Mail-Explorer/) and choose **Open mail**. The website delivers the app. Your browser reads your files locally. For a copy you can open without the internet, follow these steps.
+
+1. **[Download the app ZIP](https://github.com/11DucksAI/Local-Mail-Explorer/raw/refs/heads/main/downloads/Local-Mail-Explorer-0.4.1.zip)**. On Mac, double-click the ZIP. On Windows, right-click it and choose **Extract All**.
 2. Double-click **Local-Mail-Explorer.html** in the extracted folder. It opens in your browser. Chrome or Edge is recommended for large exports. No installation, extension, account or mail server is required.
 3. Choose **Open mail** and select an archive. To try fictional data, [download the sample ZIP](https://github.com/11DucksAI/Local-Mail-Explorer/raw/refs/heads/main/downloads/Weekend.zip) and unzip it first. Open **Weekend.mbox** in the app.
-4. Search for **lake**, open **Our weekend by the lake**, and save the route attachment. Try exporting the message as a PDF, then switch off Wi-Fi and open the archive again.
+4. Search for **weekend by the lake**, open **Our weekend by the lake**, and save the route attachment. Try exporting the message as a PDF, then switch off Wi-Fi and open the archive again.
 
 **¿Preferís español?** Descomprimí el ZIP y abrí **Local-Mail-Explorer.html**. Elegí **Español** arriba a la derecha. Podés leer el correo, consultar la ayuda y exportar copias sin conexión.
 
@@ -44,6 +46,10 @@ After years in IT, I knew the same frustration with Outlook. Finding a single in
 **Know the limits.** Outlook archives can be incomplete, especially cached OST files. The reader cannot repair archives, restore deleted mail or write PSTs. Conversions can omit fields and folder structure. Search covers attachment names, not their contents. Large PDFs use memory. Without a supported streaming save picker, batch exports are limited to 256 MiB. [See supported formats and limits](GUIDE.md#compatibility-and-limits).
 
 ## Your originals and your privacy
+
+**Processed locally in your browser.** Select the shield in the header to read the privacy details. Your mail, attachments and contacts stay on your computer. When you visit a web page the server can log your IP address. Opening a local copy of the app works without an internet connection.
+
+[Inspect the source](https://github.com/11DucksAI/Local-Mail-Explorer) · [Download the complete source ZIP](https://github.com/11DucksAI/Local-Mail-Explorer/archive/refs/heads/main.zip)
 
 - **The app reads your archives locally.** No mailbox upload, sign-in, analytics or background sync. You can disconnect before opening a file.
 - **Edits go into copies.** Exclusions change the proposed export. Folder saves create new contact files and number collisions. Streamed exports refuse nonempty destinations. If your browser or print dialog asks to replace an existing file, cancel and choose a new name. Keep the original and verify copies before changing anything with your provider.

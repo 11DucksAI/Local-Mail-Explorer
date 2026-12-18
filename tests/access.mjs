@@ -26,6 +26,9 @@ try {
     n += result.length;
   }
   await check("home");
+  await p.click("#privacyInfo");
+  await check("privacy");
+  await p.keyboard.press("Escape");
   await p.click("#contacts");
   await p.getByText("New contact", { exact: true }).click();
   await check("contacts");

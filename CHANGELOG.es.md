@@ -1,8 +1,13 @@
 # Historial de Local Mail Explorer
 
-## Primera versión pública
+## Historial de versiones
 
-La versión 0.4.0 es la primera pública. Las entradas anteriores corresponden a pruebas privadas.
+La primera versión pública fue la 0.4.0. Las entradas anteriores corresponden a pruebas privadas.
+
+### 0.4.1 · Privacidad a simple vista
+
+- Seleccioná el escudo para ver cómo se procesan los archivos, cuándo se contacta a otros sitios y qué contiene el índice guardado.
+- Hay enlaces separados para descargar la app, revisar el código o descargar una copia completa del repositorio.
 
 ### 0.4.0 · Tus archivos en tu computadora
 
