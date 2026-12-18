@@ -1,0 +1,14 @@
+node_modules/
+sample-data/
+fixtures/
+*.eml
+*.pst
+*.msg
+*.ost
+*.mbox
+*.olm
+*.pdf
+*.csv
+*.zip
+.DS_Store
+!examples/Weekend.mbox

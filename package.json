@@ -1,0 +1,33 @@
+{
+  "name": "local-mail-explorer",
+  "version": "0.4.0",
+  "description": "Local Mail Explorer offline mail and contacts reader",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node tests/check.mjs && node tests/interactions.mjs && node tests/stream.mjs && node tests/layout.mjs && node tests/credits.mjs && node tests/images.mjs && node tests/help.mjs && node tests/pdf.mjs && node tests/footer.mjs && node tests/history.mjs && node tests/folders.mjs && node tests/loading.mjs && node tests/naming.mjs && node tests/newsletters.mjs && node tests/space.mjs && node tests/inline.mjs && node tests/pictures.mjs && node tests/switch-images.mjs && node tests/labels.mjs && node tests/remote.mjs && node tests/contacts.mjs && node tests/pst-contacts.mjs && node tests/photo-cancel.mjs && node tests/linked-photos.mjs && node tests/contact-files.mjs && node tests/contact-fallback.mjs && node tests/access.mjs",
+    "stress": "node tests/scale.mjs",
+    "outlook": "node tests/outlook.mjs"
+  },
+  "keywords": [],
+  "author": "11Ducks.com",
+  "license": "MIT",
+  "type": "module",
+  "dependencies": {
+    "@noble/hashes": "2.5.1",
+    "@zip.js/zip.js": "2.27.0",
+    "buffer": "6.0.3",
+    "dompurify": "3.5.1",
+    "fflate": "0.8.4",
+    "pdf-lib": "1.17.1",
+    "postal-mime": "4.2.1",
+    "pstpeek": "0.1.0-alpha.1"
+  },
+  "private": true,
+  "devDependencies": {
+    "@sparticuz/chromium": "158.0.1",
+    "axe-core": "4.14.1",
+    "esbuild": "0.28.2",
+    "playwright-core": "1.66.1",
+    "prettier": "3.10.3"
+  }
+}
