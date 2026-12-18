@@ -12,3 +12,5 @@ fixtures/
 *.zip
 .DS_Store
 !examples/Weekend.mbox
+!downloads/Local-Mail-Explorer-0.4.0.zip
+!downloads/Weekend.zip
